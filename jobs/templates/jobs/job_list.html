@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: white;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background: #34495e;
+            color: white;
+        }
+        tr:hover {
+            background: #f1f1f1;
+        }
+        .add-btn {
+            display: block;
+            width: 150px;
+            margin: 20px auto;
+            padding: 10px;
+            text-align: center;
+            background: #2ecc71;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Job Applications</h1>
+
+<a class="add-btn" href="{% url 'add_job' %}">➕ Add Job</a>
+
+<table>
+    <tr>
+        <th>Company</th>
+        <th>Role</th>
+        <th>Location</th>
+        <th>Status</th>
+        <th>Applied Date</th>
+    </tr>
+
+    {% for job in jobs %}
+    <tr>
+        <td>{{ job.company }}</td>
+        <td>{{ job.role }}</td>
+        <td>{{ job.location }}</td>
+        <td>{{ job.status }}</td>
+        <td>{{ job.applied_date }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No jobs added yet</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
