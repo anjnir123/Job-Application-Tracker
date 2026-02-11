@@ -1,0 +1,59 @@
+name: Generate Job Application Content
+
+on:
+  workflow_dispatch:
+    inputs:
+      cloud_cert:
+        description: "Select Certification"
+        required: true
+        type: choice
+        options:
+          - Azure
+          - AWS
+          - Azure and AWS
+
+      experience:
+        description: "Years of Experience (e.g., 2+)"
+        required: true
+        default: "2+"
+
+      skills:
+        description: "Skills"
+        required: true
+        default: "IaC automation, CI/CD pipelines, cloud services, containerization, system reliability, Python automation, and Linux-based systems."
+
+      role:
+        description: "Role"
+        required: true
+        default: "DevOps Engineer"
+
+      recipient_name:
+        description: "Recipient Name"
+        required: true
+        default: "<name>"
+
+      recipient_email:
+        description: "Recipient Email"
+        required: true
+
+jobs:
+  print-content:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Email Content
+        run: |
+          echo "======================================"
+          echo "Subject: Job Application - ${{ github.event.inputs.cloud_cert }} Certified ${{ github.event.inputs.role }}"
+          echo ""
+          echo "Hi ${{ github.event.inputs.recipient_name }},"
+          echo ""
+          echo "I’m Anjali Soosai, a ${{ github.event.inputs.cloud_cert }} Certified ${{ github.event.inputs.role }} with ${{ github.event.inputs.experience }} years of experience in ${{ github.event.inputs.skills }}."
+          echo ""
+          echo "I’m a US Citizen and immediately available for full-time opportunities. I’d love to connect and explore any relevant openings. I’m happy to share my resume if needed."
+          echo ""
+          echo "Regards,"
+          echo "Anjali Soosai"
+          echo "======================================"
+
+
