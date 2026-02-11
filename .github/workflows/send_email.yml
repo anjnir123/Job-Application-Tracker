@@ -12,6 +12,14 @@ on:
           - AWS
           - Azure and AWS
 
+      recipient_name:
+        description: "Recipient Name"
+        required: true
+
+      recipient_email:
+        description: "Recipient Email"
+        required: true
+
       experience:
         description: "Years of Experience (e.g., 2+)"
         required: true
@@ -20,21 +28,13 @@ on:
       skills:
         description: "Skills"
         required: true
-        default: "IaC automation, CI/CD pipelines, cloud services, containerization, system reliability, Python automation, and Linux-based systems."
+        default: "IaC automation, CI/CD pipelines, cloud services, containerization, system reliability, Python automation, and Linux-based systems"
 
       role:
         description: "Role"
         required: true
         default: "DevOps Engineer"
 
-      recipient_name:
-        description: "Recipient Name"
-        required: true
-        default: "<name>"
-
-      recipient_email:
-        description: "Recipient Email"
-        required: true
 
 jobs:
   print-content:
@@ -55,5 +55,4 @@ jobs:
           echo "Regards,"
           echo "Anjali Soosai"
           echo "======================================"
-
 
